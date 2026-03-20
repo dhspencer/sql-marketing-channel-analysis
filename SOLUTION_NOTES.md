@@ -1,0 +1,3 @@
+# Solution Notes
+
+The two source tables could not be joined directly because the marketing channel labels did not match between them (`seo` vs `Search`, `native` vs `Native`, `social network` vs `Social`). I used a `CASE WHEN` mapping inside a CTE to normalise the lead data before joining. To ensure no records were lost from either table regardless of whether a match existed, I used a `LEFT JOIN UNION RIGHT JOIN` pattern, which replicates a `FULL OUTER JOIN` in SQL dialects that don't support it natively. A `date_check` column was added as a data quality flag to surface any records where an appointment date precedes the lead creation date, which would indicate upstream data issues.
